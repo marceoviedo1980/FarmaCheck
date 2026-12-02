@@ -1,6 +1,13 @@
 [
   {
     "fecha": "2026-12-02",
+    "tipo": "sinstock",
+    "codigo": "J0163",
+    "nombre": "Cefixima 100 mg/5 ml Suspensión",
+    "nota": "Retirado de la lista"
+  },
+  {
+    "fecha": "2026-12-02",
     "tipo": "restriccion",
     "codigo": "N0511",
     "nombre": "Midazolam 15 mg/3 ml Inyectable",
