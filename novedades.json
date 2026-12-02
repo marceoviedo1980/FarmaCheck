@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-02",
+    "tipo": "restriccion",
+    "codigo": "N0511",
+    "nombre": "Midazolam 15 mg/3 ml Inyectable",
+    "nota": "Solo 1 por paciente para Quirófano"
+  },
+  {
     "fecha": "2026-11-28",
     "tipo": "sinstock",
     "codigo": "L0126",
