@@ -2,6 +2,13 @@
   {
     "fecha": "2026-12-02",
     "tipo": "sinstock",
+    "codigo": "J0121",
+    "nombre": "Cefazolina 1 g Inyectable",
+    "nota": "Retirado de la lista"
+  },
+  {
+    "fecha": "2026-12-02",
+    "tipo": "sinstock",
     "codigo": "J0163",
     "nombre": "Cefixima 100 mg/5 ml Suspensión",
     "nota": "Retirado de la lista"

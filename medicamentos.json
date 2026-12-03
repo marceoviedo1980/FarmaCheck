@@ -259,13 +259,6 @@
     "observacion": "SIN RESTRICCION"
   },
   {
-    "codigo": "J0121",
-    "medicamento": "Cefazolina",
-    "concentracion": "1 g",
-    "forma": "Inyectable",
-    "observacion": "SOLO 2 VIALES AL MOMENTO DE SU INTERNACION"
-  },
-  {
     "codigo": "J0122",
     "medicamento": "Cefotaxima",
     "concentracion": "1 g",
