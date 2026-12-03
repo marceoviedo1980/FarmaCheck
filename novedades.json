@@ -1,10 +1,10 @@
 [
   {
     "fecha": "2026-12-03",
-    "tipo": "ingreso",
+    "tipo": "correccion",
     "codigo": "DSD037",
     "nombre": "Sonda nasogástrica N° 6",
-    "nota": "Sin restricción"
+    "nota": "Se dispensa por Recibo Recetario"
   },
   {
     "fecha": "2026-12-02",

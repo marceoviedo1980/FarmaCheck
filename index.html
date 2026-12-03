@@ -389,10 +389,10 @@
     .bell-badge.show { display: block; }
     .nv-sub { font-size: 12px; opacity: 0.75; margin-top: 4px; }
     .nv-sec { font-size: 13px; font-weight: 700; padding: 14px 0 6px; }
-    .nv-sec.ingreso { color: #0b6b34; } .nv-sec.restriccion { color: #a15c00; } .nv-sec.sinstock { color: #b71c1c; }
+    .nv-sec.ingreso { color: #0b6b34; } .nv-sec.restriccion { color: #a15c00; } .nv-sec.sinstock { color: #b71c1c; } .nv-sec.correccion { color: #1a5fa8; }
     .nv-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 6px; border-radius: 10px;
       background: var(--bg); border-left: 4px solid #999; }
-    .nv-item.ingreso { border-left-color: #1f9d57; } .nv-item.restriccion { border-left-color: #e08a00; } .nv-item.sinstock { border-left-color: #d32f2f; }
+    .nv-item.ingreso { border-left-color: #1f9d57; } .nv-item.restriccion { border-left-color: #e08a00; } .nv-item.sinstock { border-left-color: #d32f2f; } .nv-item.correccion { border-left-color: #2f7dd3; }
     .nv-item.link { cursor: pointer; }
     .nv-main { flex: 1; min-width: 0; }
     .nv-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
@@ -611,7 +611,8 @@ function closeModal(e) {
   var TIPOS = [
     ['ingreso', '🆕 Nuevos ingresos'],
     ['restriccion', '⚠️ Nuevas restricciones'],
-    ['sinstock', '🚫 Sin stock']
+    ['sinstock', '🚫 Sin stock'],
+    ['correccion', '✏️ Corrección de datos']
   ];
   var btn = document.getElementById('bellBtn'), badge = document.getElementById('bellBadge');
   var ov = document.getElementById('nvOverlay'), body = document.getElementById('nvBody');

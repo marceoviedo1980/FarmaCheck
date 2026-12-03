@@ -36,7 +36,7 @@
     .row small { color: var(--muted); }
     .row button { border: 0; background: #fdecea; color: #c62828; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
     .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
-    .pill.ingreso { background: #e6f4ec; color: #0b6b34; } .pill.restriccion { background: #fff1d6; color: #8a4b00; } .pill.sinstock { background: #fde8e8; color: #b71c1c; }
+    .pill.ingreso { background: #e6f4ec; color: #0b6b34; } .pill.restriccion { background: #fff1d6; color: #8a4b00; } .pill.sinstock { background: #fde8e8; color: #b71c1c; } .pill.correccion { background: #e3effc; color: #1a5fa8; }
     .vacio { color: var(--muted); font-size: 13px; padding: 8px 0; }
     pre { margin: 8px 0 0; background: #f6f8fa; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; max-height: 240px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
     pre.wa { font-family: inherit; font-size: 14px; }
@@ -82,6 +82,7 @@
       <button type="button" data-t="ingreso" class="on">🆕 Ingreso</button>
       <button type="button" data-t="restriccion">⚠️ Restricción</button>
       <button type="button" data-t="sinstock">🚫 Sin stock</button>
+      <button type="button" data-t="correccion">✏️ Corrección</button>
     </div>
 
     <label for="nota">Nota (opcional; en restricciones, escriba cuál es)</label>
@@ -125,7 +126,7 @@
 
 <script>
 var CFG = { app: 'FarmaCheck', url: 'https://marceoviedo1980.github.io/FarmaCheck/', programas: null };
-var TIT = { ingreso: 'Ingreso', restriccion: 'Restricción', sinstock: 'Sin stock' };
+var TIT = { ingreso: 'Ingreso', restriccion: 'Restricción', sinstock: 'Sin stock', correccion: 'Corrección' };
 var meds = [], exist = [], nuevos = [], tipo = 'ingreso';
 var $ = function (id) { return document.getElementById(id); };
 
@@ -238,6 +239,7 @@ function comunicado() {
     bloque('ingreso', '✅', 'Nuevos ingresos') +
     bloque('restriccion', '⚠️', 'Nuevas restricciones') +
     bloque('sinstock', '🚫', 'Sin stock') +
+    bloque('correccion', '✏️', 'Corrección de datos') +
     'La app *' + CFG.app + '* fue actualizada. Puede ver estos cambios tocando la campanita 🔔.\n' +
     CFG.url + '\n\nGracias\n*Farmacia*';
 }
