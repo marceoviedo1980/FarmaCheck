@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-03",
+    "tipo": "ingreso",
+    "codigo": "DSD037",
+    "nombre": "Sonda nasogástrica N° 6",
+    "nota": "Sin restricción"
+  },
+  {
     "fecha": "2026-12-02",
     "tipo": "sinstock",
     "codigo": "J0121",
