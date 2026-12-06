@@ -1,5 +1,19 @@
 [
   {
+    "fecha": "2026-12-06",
+    "tipo": "sinstock",
+    "codigo": "C0302",
+    "nombre": "Espironolactona 100 mg Comprimido",
+    "nota": "Retirado de la lista"
+  },
+  {
+    "fecha": "2026-12-06",
+    "tipo": "sinstock",
+    "codigo": "R0306",
+    "nombre": "Salbutamol 0,1 mg/inhalacion Aerosol",
+    "nota": "Retirado de la lista"
+  },
+  {
     "fecha": "2026-12-03",
     "tipo": "ingreso",
     "codigo": "DSD037",

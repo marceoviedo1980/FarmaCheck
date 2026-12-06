@@ -441,13 +441,6 @@
     "observacion": "SIN RESTRICCION"
   },
   {
-    "codigo": "C0302",
-    "medicamento": "Espironolactona",
-    "concentracion": "100 mg",
-    "forma": "Comprimido",
-    "observacion": "SIN RESTRICCION"
-  },
-  {
     "codigo": "J0405",
     "medicamento": "Etambutol",
     "concentracion": "400 mg",
@@ -963,13 +956,6 @@
     "medicamento": "Rifampicina + Isoniazida (INH)",
     "concentracion": "150 mg + 75 mg",
     "forma": "Comprimido",
-    "observacion": "SIN RESTRICCION"
-  },
-  {
-    "codigo": "R0306",
-    "medicamento": "Salbutamol",
-    "concentracion": "0,1 mg/inhalacion",
-    "forma": "Aerosol",
     "observacion": "SIN RESTRICCION"
   },
   {
