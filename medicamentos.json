@@ -532,6 +532,13 @@
     "observacion": "SOLO QUIROFANO MAX 2 - DIA"
   },
   {
+    "codigo": "DMQ022",
+    "medicamento": "Guantes quirúrgicos estéril",
+    "concentracion": "Sobre estéril",
+    "forma": "N° 7 1/2 puño largo",
+    "observacion": "SIN RESTRICCION"
+  },
+  {
     "codigo": "H0205",
     "medicamento": "Hidrocortisona succinato sodico",
     "concentracion": "100 mg",
