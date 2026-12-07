@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-07",
+    "tipo": "ingreso",
+    "codigo": "DMQ022",
+    "nombre": "Guantes quirúrgicos estéril N° 7 1/2 puño largo",
+    "nota": "Sin restricción"
+  },
+  {
     "fecha": "2026-12-06",
     "tipo": "sinstock",
     "codigo": "C0302",
