@@ -627,7 +627,7 @@
     "medicamento": "Jeringa descartable",
     "concentracion": "Sobre estéril",
     "forma": "3 ml con aguja 21 x 1 1/2\"",
-    "observacion": "UCIN-PEDIATRIA-NEONATOLOGIA MAX 5 DIA"
+    "observacion": "SIN RESTRICCION"
   },
   {
     "codigo": "DJ004",
@@ -676,7 +676,7 @@
     "medicamento": "Ketorolaco",
     "concentracion": "30 mg/ml",
     "forma": "Inyectable",
-    "observacion": "MAXIMO 3 AMPOLLAS POR PACIENTE DIA"
+    "observacion": "MAXIMO 4 AMPOLLAS POR PACIENTE"
   },
   {
     "codigo": "J0516",
@@ -942,7 +942,7 @@
     "medicamento": "Pregabalina",
     "concentracion": "75 mg",
     "forma": "Comprimido o Capsula",
-    "observacion": "SOLO PACIENTE INTERNADO"
+    "observacion": "MAXIMO 30 UNIDADES POR PACIENTE"
   },
   {
     "codigo": "N0113",
@@ -1159,7 +1159,7 @@
     "medicamento": "Surfactante pulmonar",
     "concentracion": "25 a 35 mg/ml",
     "forma": "Inyectable",
-    "observacion": "1 POR PACIENTE HASTA LLEGAR A 2, LUEGO CON REPOSICION"
+    "observacion": "SOLO CON REPOSICION"
   },
   {
     "codigo": "DSC013",

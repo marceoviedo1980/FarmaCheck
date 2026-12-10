@@ -1,5 +1,33 @@
 [
   {
+    "fecha": "2026-12-10",
+    "tipo": "restriccion",
+    "codigo": "M0109",
+    "nombre": "Ketorolaco 30 mg/ml Inyectable",
+    "nota": "Máximo 4 ampollas por paciente"
+  },
+  {
+    "fecha": "2026-12-10",
+    "tipo": "ingreso",
+    "codigo": "DJ003",
+    "nombre": "Jeringa descartable 3 ml",
+    "nota": "Sin restricción"
+  },
+  {
+    "fecha": "2026-12-10",
+    "tipo": "restriccion",
+    "codigo": "N0320",
+    "nombre": "Pregabalina 75 mg Comprimido o Capsula",
+    "nota": "Máximo 30 unidades por paciente"
+  },
+  {
+    "fecha": "2026-12-10",
+    "tipo": "restriccion",
+    "codigo": "R0701",
+    "nombre": "Surfactante pulmonar 25 a 35 mg/ml",
+    "nota": "Solo con reposición"
+  },
+  {
     "fecha": "2026-12-07",
     "tipo": "ingreso",
     "codigo": "DMQ022",
