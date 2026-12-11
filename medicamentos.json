@@ -98,6 +98,13 @@
     "observacion": "SIN RESTRICCION"
   },
   {
+    "codigo": "C1001",
+    "medicamento": "Atorvastatina",
+    "concentracion": "10 mg",
+    "forma": "Comprimido",
+    "observacion": "SIN RESTRICCION"
+  },
+  {
     "codigo": "C1005",
     "medicamento": "Atorvastatina",
     "concentracion": "20 mg",

@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-11",
+    "tipo": "ingreso",
+    "codigo": "C1001",
+    "nombre": "Atorvastatina 10 mg Comprimido",
+    "nota": "Sin restricción"
+  },
+  {
     "fecha": "2026-12-10",
     "tipo": "restriccion",
     "codigo": "M0109",
