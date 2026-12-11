@@ -401,6 +401,7 @@
     .nv-new { background: #e53935; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 8px; flex-shrink: 0; }
     .nv-go { color: var(--text-muted); font-size: 18px; flex-shrink: 0; }
     .nv-empty { text-align: center; color: var(--text-muted); font-size: 14px; padding: 30px 10px; }
+    .card-obs.libre, .detail-obs.libre .detail-value { background: #e6f4ec; color: #0b6b34; }
   </style>
 </head>
 <body>
@@ -518,6 +519,12 @@ function highlight(text, query) {
   return text.replace(re, '<mark>$1</mark>');
 }
 
+// "SIN RESTRICCION" (o vacío) no es restricción: no lleva triángulo ni entra en el filtro
+function tieneRestriccion(item) {
+  const o = normalize(item.observacion || '').trim();
+  return o !== '' && !o.startsWith('sin restriccion');
+}
+
 function render() {
   const q = normalize(currentQuery);
   const container = document.getElementById('listContainer');
@@ -526,7 +533,7 @@ function render() {
     if (currentFilter === 'Todos') {
       // no filter
     } else if (currentFilter === '⚠️ Con restricción') {
-      if (!item.observacion) return false;
+      if (!tieneRestriccion(item)) return false;
     } else {
       if (!normalize(item.forma).includes(normalize(currentFilter)) &&
           !normalize(item.concentracion).includes(normalize(currentFilter))) return false;
@@ -555,7 +562,7 @@ function render() {
   }
 
   container.innerHTML = filtered.map((item, i) => {
-    const hasObs = !!item.observacion;
+    const hasObs = tieneRestriccion(item);
     const nameHL = highlight(item.medicamento, currentQuery);
     const subText = [item.forma, item.concentracion].filter(Boolean).join(' · ');
     return `
@@ -564,7 +571,7 @@ function render() {
           <div class="card-name">${nameHL}</div>
           <div class="card-sub">${subText}</div>
         </div>
-        ${hasObs ? `<div class="card-obs">⚠️ ${item.observacion}</div>` : ''}
+        ${hasObs ? `<div class="card-obs">⚠️ ${item.observacion}</div>` : item.observacion ? `<div class="card-obs libre">${item.observacion}</div>` : ''}
       </div>`;
   }).join('');
 }
@@ -586,9 +593,9 @@ function openModal(idx) {
 
   if (item.observacion) {
     bodyHTML += `
-      <div class="detail-row detail-obs">
+      <div class="detail-row detail-obs ${tieneRestriccion(item) ? '' : 'libre'}">
         <div class="detail-label">Observación / Restricción</div>
-        <div class="detail-value">⚠️ ${item.observacion}</div>
+        <div class="detail-value">${tieneRestriccion(item) ? '⚠️ ' : ''}${item.observacion}</div>
       </div>`;
   }
 
