@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-14",
+    "tipo": "restriccion",
+    "codigo": "J0112",
+    "nombre": "Ampicilina 1 g Inyectable",
+    "nota": "Solo UCIN, Neonatología y Pediatría"
+  },
+  {
     "fecha": "2026-12-13",
     "tipo": "sinstock",
     "codigo": "N0207",
