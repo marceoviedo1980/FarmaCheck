@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-13",
+    "tipo": "retiro",
+    "codigo": "N0207",
+    "nombre": "Morfina (con y sin conservante) 10 mg/ml Inyectable",
+    "nota": "Retirado por quiebre de stock"
+  },
+  {
     "fecha": "2026-12-11",
     "tipo": "ingreso",
     "codigo": "C1001",
