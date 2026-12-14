@@ -847,13 +847,6 @@
     "observacion": "MAXIMO 4 POR PACIENTE"
   },
   {
-    "codigo": "N0207",
-    "medicamento": "Morfina (con y sin conservante)",
-    "concentracion": "10 mg/ml",
-    "forma": "Inyectable",
-    "observacion": "SIN RESTRICCION"
-  },
-  {
     "codigo": "N0705",
     "medicamento": "Neostigmina",
     "concentracion": "0,5 mg/ml",
