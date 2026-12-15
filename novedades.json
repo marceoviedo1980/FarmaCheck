@@ -1,5 +1,19 @@
 [
   {
+    "fecha": "2026-12-15",
+    "tipo": "ingreso",
+    "codigo": "N0106",
+    "nombre": "Citrato de Fentanilo 0,05 mg/ml Inyectable (Ampolla de 2 ml)",
+    "nota": "Sin restricción"
+  },
+  {
+    "fecha": "2026-12-15",
+    "tipo": "ingreso",
+    "codigo": "DMQ021",
+    "nombre": "Guantes quirúrgicos estéril N° 7 puño largo",
+    "nota": "Sin restricción"
+  },
+  {
     "fecha": "2026-12-14",
     "tipo": "restriccion",
     "codigo": "J0112",

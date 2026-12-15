@@ -466,7 +466,7 @@
     "medicamento": "Citrato de Fentanilo (Ampolla de 2 ml)",
     "concentracion": "0,05 mg/ml",
     "forma": "Inyectable (Ampolla de 2 ml)",
-    "observacion": "SOLO QUIROFANO"
+    "observacion": "SIN RESTRICCION"
   },
   {
     "codigo": "DOT035",
@@ -536,7 +536,7 @@
     "medicamento": "Guantes quirúrgicos estéril",
     "concentracion": "Sobre estéril",
     "forma": "N° 7 puño largo",
-    "observacion": "SOLO QUIROFANO MAX 2 - DIA"
+    "observacion": "SIN RESTRICCION"
   },
   {
     "codigo": "DMQ022",
