@@ -2,6 +2,13 @@
   {
     "fecha": "2026-12-15",
     "tipo": "ingreso",
+    "codigo": "M0303",
+    "nombre": "Rocuronio bromuro 10 mg/ml Inyectable",
+    "nota": "Sin restricción"
+  },
+  {
+    "fecha": "2026-12-15",
+    "tipo": "ingreso",
     "codigo": "N0106",
     "nombre": "Citrato de Fentanilo 0,05 mg/ml Inyectable (Ampolla de 2 ml)",
     "nota": "Sin restricción"

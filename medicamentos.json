@@ -966,6 +966,13 @@
     "observacion": "SIN RESTRICCION"
   },
   {
+    "codigo": "M0303",
+    "medicamento": "Rocuronio bromuro",
+    "concentracion": "10 mg/ml",
+    "forma": "Inyectable",
+    "observacion": "SIN RESTRICCION"
+  },
+  {
     "codigo": "DSC008",
     "medicamento": "Seda negra trenzada",
     "concentracion": "Sobre estéril",
