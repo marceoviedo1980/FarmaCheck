@@ -1,5 +1,26 @@
 [
   {
+    "fecha": "2026-12-18",
+    "tipo": "restriccion",
+    "codigo": "J0126",
+    "nombre": "Ceftriaxona 1 g Inyectable",
+    "nota": "Sin restricción"
+  },
+  {
+    "fecha": "2026-12-18",
+    "tipo": "ingreso",
+    "codigo": "J0168",
+    "nombre": "Levofloxacino 500 mg Inyectable",
+    "nota": "Sin restricción"
+  },
+  {
+    "fecha": "2026-12-18",
+    "tipo": "ingreso",
+    "codigo": "J0149",
+    "nombre": "Gentamicina 80 mg Inyectable",
+    "nota": "Sin restricción"
+  },
+  {
     "fecha": "2026-12-15",
     "tipo": "ingreso",
     "codigo": "M0303",

@@ -277,7 +277,7 @@
     "medicamento": "Ceftriaxona",
     "concentracion": "1 g",
     "forma": "Inyectable",
-    "observacion": "SOLO UCIN, NEONATOLOGIA Y PEDIATRIA"
+    "observacion": "SIN RESTRICCION"
   },
   {
     "codigo": "J0127",
@@ -511,6 +511,13 @@
     "observacion": "SOLO PARA CASOS DE EMERGENCIA"
   },
   {
+    "codigo": "J0149",
+    "medicamento": "Gentamicina",
+    "concentracion": "80 mg",
+    "forma": "Inyectable",
+    "observacion": "SIN RESTRICCION"
+  },
+  {
     "codigo": "A1001",
     "medicamento": "Glibenclamida",
     "concentracion": "5 mg",
@@ -697,6 +704,13 @@
     "medicamento": "Leche Sucedanea",
     "concentracion": "400G",
     "forma": "Caja",
+    "observacion": "SIN RESTRICCION"
+  },
+  {
+    "codigo": "J0168",
+    "medicamento": "Levofloxacino",
+    "concentracion": "500 mg",
+    "forma": "Inyectable",
     "observacion": "SIN RESTRICCION"
   },
   {
