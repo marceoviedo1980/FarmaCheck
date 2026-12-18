@@ -512,7 +512,7 @@
   },
   {
     "codigo": "J0149",
-    "medicamento": "Gentamicina",
+    "medicamento": "Gentamicina sulfato",
     "concentracion": "80 mg",
     "forma": "Inyectable",
     "observacion": "SIN RESTRICCION"
@@ -708,7 +708,7 @@
   },
   {
     "codigo": "J0168",
-    "medicamento": "Levofloxacino",
+    "medicamento": "Levofloxacina",
     "concentracion": "500 mg",
     "forma": "Inyectable",
     "observacion": "SIN RESTRICCION"
