@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-19",
+    "tipo": "restriccion",
+    "codigo": "B0206",
+    "nombre": "Acido Tranexamico 500 mg Inyectable",
+    "nota": "Sin restricción"
+  },
+  {
     "fecha": "2026-12-18",
     "tipo": "restriccion",
     "codigo": "J0126",
