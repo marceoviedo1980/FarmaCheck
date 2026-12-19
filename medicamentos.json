@@ -504,13 +504,6 @@
     "observacion": "SIN RESTRICCION"
   },
   {
-    "codigo": "C0305",
-    "medicamento": "Furosemida",
-    "concentracion": "10 mg/ml",
-    "forma": "Inyectable",
-    "observacion": "SOLO PARA CASOS DE EMERGENCIA"
-  },
-  {
     "codigo": "J0149",
     "medicamento": "Gentamicina sulfato",
     "concentracion": "80 mg",
