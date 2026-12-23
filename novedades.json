@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-22",
+    "tipo": "sinstock",
+    "codigo": "R0601",
+    "nombre": "Clorfenamina (Clorfeniramina) 4 mg Comprimido",
+    "nota": "Retirado por quiebre de stock"
+  },
+  {
     "fecha": "2026-12-19",
     "tipo": "restriccion",
     "codigo": "B0206",

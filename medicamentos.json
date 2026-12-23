@@ -308,13 +308,6 @@
     "observacion": "SOLO UCIN, NEONATOLOGIA Y PEDIATRIA"
   },
   {
-    "codigo": "R0601",
-    "medicamento": "Clorfenamina (Clorfeniramina)",
-    "concentracion": "4 mg",
-    "forma": "Comprimido",
-    "observacion": "MAXIMO 10 COMP."
-  },
-  {
     "codigo": "R0603",
     "medicamento": "Clorfenamina (Clorfeniramina)",
     "concentracion": "10 mg/ml",
