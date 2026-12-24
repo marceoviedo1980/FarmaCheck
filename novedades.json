@@ -1,6 +1,13 @@
 [
   {
     "fecha": "2026-12-24",
+    "tipo": "ingreso",
+    "codigo": "B0532",
+    "nombre": "Solucion ringer normal (1.000 ml)",
+    "nota": "Sin restricción"
+  },
+  {
+    "fecha": "2026-12-24",
     "tipo": "sinstock",
     "codigo": "J0202",
     "nombre": "Fluconazol 200 mg Inyectable",

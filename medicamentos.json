@@ -1043,6 +1043,13 @@
     "observacion": "SIN RESTRICCION"
   },
   {
+    "codigo": "B0532",
+    "medicamento": "Solucion ringer normal",
+    "concentracion": "1.000 ml",
+    "forma": "Solucion parenteral de gran vo",
+    "observacion": "SIN RESTRICCION"
+  },
+  {
     "codigo": "DSD011",
     "medicamento": "Sonda de aspiración",
     "concentracion": "Sobre estéril",
