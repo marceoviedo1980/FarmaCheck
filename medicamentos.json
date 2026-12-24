@@ -476,13 +476,6 @@
     "observacion": "SIN RESTRICCIÓN"
   },
   {
-    "codigo": "J0202",
-    "medicamento": "Fluconazol",
-    "concentracion": "200 mg",
-    "forma": "Inyectable",
-    "observacion": "SIN RESTRICCION"
-  },
-  {
     "codigo": "J0208",
     "medicamento": "Fluconazol",
     "concentracion": "150 mg",
@@ -1025,13 +1018,6 @@
     "codigo": "B0518",
     "medicamento": "Solucion de glucosa",
     "concentracion": "10% (1.000 ml)",
-    "forma": "Solucion parenteral de gran vo",
-    "observacion": "SIN RESTRICCION"
-  },
-  {
-    "codigo": "B0521",
-    "medicamento": "Solucion de Manitol",
-    "concentracion": "20% (500 ml)",
     "forma": "Solucion parenteral de gran vo",
     "observacion": "SIN RESTRICCION"
   },

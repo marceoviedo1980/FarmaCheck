@@ -1,5 +1,19 @@
 [
   {
+    "fecha": "2026-12-24",
+    "tipo": "sinstock",
+    "codigo": "J0202",
+    "nombre": "Fluconazol 200 mg Inyectable",
+    "nota": "Retirado por quiebre de stock"
+  },
+  {
+    "fecha": "2026-12-24",
+    "tipo": "sinstock",
+    "codigo": "B0521",
+    "nombre": "Solucion de Manitol 20% (500 ml)",
+    "nota": "Retirado por quiebre de stock"
+  },
+  {
     "fecha": "2026-12-22",
     "tipo": "sinstock",
     "codigo": "R0601",
