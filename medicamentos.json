@@ -749,13 +749,6 @@
     "observacion": "SIN RESTRICCION"
   },
   {
-    "codigo": "DTO026",
-    "medicamento": "Máscara paraoxigenoterapia",
-    "concentracion": "Pieza",
-    "forma": "Adulto",
-    "observacion": "SIN RESTRICCION"
-  },
-  {
     "codigo": "M0111",
     "medicamento": "Meloxicam",
     "concentracion": "15 mg",

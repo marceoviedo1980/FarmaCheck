@@ -1,5 +1,12 @@
 [
   {
+    "fecha": "2026-12-28",
+    "tipo": "sinstock",
+    "codigo": "DTO026",
+    "nombre": "Máscara para oxigenoterapia (Adulto)",
+    "nota": "Retirado por quiebre de stock"
+  },
+  {
     "fecha": "2026-12-24",
     "tipo": "ingreso",
     "codigo": "B0532",
