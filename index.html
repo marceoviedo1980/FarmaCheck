@@ -407,6 +407,45 @@
     .nv-go { color: var(--text-muted); font-size: 18px; flex-shrink: 0; }
     .nv-empty { text-align: center; color: var(--text-muted); font-size: 14px; padding: 30px 10px; }
     .card-obs.libre, .detail-obs.libre .detail-value { background: #e6f4ec; color: #0b6b34; }
+
+    /* ---- Bloqueo sin conexión ---- */
+    body.is-offline { overflow: hidden; }
+    .offline-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--bg);
+    }
+    .offline-overlay[hidden] { display: none; }
+    .offline-card {
+      width: min(440px, 100%);
+      padding: 30px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .offline-icon { font-size: 38px; margin-bottom: 10px; color: var(--blue-dark); }
+    .offline-card h2 { margin: 0 0 10px; font-size: 21px; color: var(--blue-dark); }
+    .offline-card p { margin: 0 0 20px; color: var(--text-muted); font-size: 15px; line-height: 1.5; }
+    .offline-btn {
+      min-height: 44px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--blue-dark);
+      color: #ffffff;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .offline-btn:hover { background: var(--blue-mid); }
+    .offline-btn:disabled { opacity: 0.7; cursor: wait; }
   </style>
 </head>
 <body>
@@ -473,31 +512,138 @@
   BUSCAR
 </div>
 
+<div id="offlineOverlay" class="offline-overlay" role="alertdialog" aria-modal="true" aria-labelledby="offlineTitle" hidden>
+  <div class="offline-card">
+    <div class="offline-icon" aria-hidden="true">⚠</div>
+    <h2 id="offlineTitle">Sin conexión a internet</h2>
+    <p id="offlineMessage">Esta aplicación requiere conexión a internet para funcionar. Conéctate a una red y vuelve a intentarlo.</p>
+    <button id="offlineRetry" class="offline-btn" type="button">Reintentar conexión</button>
+  </div>
+</div>
+
 <script>
 let allData = [];
 let currentFilter = 'Todos';
 let currentQuery = '';
-
-fetch('medicamentos.json')
-  .then(r => r.json())
-  .then(data => {
-    allData = data;
-    render();
-  })
-  .catch(() => {
-    document.getElementById('resultsBar').textContent = 'Error al cargar datos.';
-  });
+let isOnline = true;
+let isLoadingData = false;
+const ONLINE_CHECK_INTERVAL_MS = 15000;
+const ONLINE_CHECK_TIMEOUT_MS = 5000;
 
 const input = document.getElementById('searchInput');
 const clearBtn = document.getElementById('clearBtn');
+const resultsBar = document.getElementById('resultsBar');
+const listContainer = document.getElementById('listContainer');
+const offlineOverlay = document.getElementById('offlineOverlay');
+const offlineMessage = document.getElementById('offlineMessage');
+const offlineRetry = document.getElementById('offlineRetry');
+
+function setControlsDisabled(disabled) {
+  input.disabled = disabled;
+  clearBtn.disabled = disabled;
+  document.querySelectorAll('.tab').forEach(t => { t.disabled = disabled; });
+  const bell = document.getElementById('bellBtn');
+  if (bell) bell.disabled = disabled;
+}
+
+function setOfflineState(offline, msg) {
+  isOnline = !offline;
+  document.body.classList.toggle('is-offline', offline);
+  if (offlineOverlay) offlineOverlay.hidden = !offline;
+  if (offline && offlineMessage) {
+    offlineMessage.textContent = msg || 'Esta aplicación requiere conexión a internet para funcionar. Conéctate a una red y vuelve a intentarlo.';
+  }
+  setControlsDisabled(offline);
+
+  if (offline) {
+    allData = [];
+    currentQuery = '';
+    input.value = '';
+    clearBtn.style.display = 'none';
+    listContainer.innerHTML = '';
+    resultsBar.textContent = 'Sin conexión a internet.';
+    document.getElementById('overlay').classList.remove('open');
+    document.getElementById('nvOverlay').classList.remove('open');
+    if (typeof window.__clearNovedades === 'function') window.__clearNovedades();
+  }
+}
+
+async function verifyConnection() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return false;
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), ONLINE_CHECK_TIMEOUT_MS);
+
+  try {
+    const pingUrl = new URL('./', location.href);
+    pingUrl.searchParams.set('online_check', String(Date.now()));
+    const response = await fetch(pingUrl.toString(), {
+      method: 'HEAD',
+      cache: 'no-store',
+      signal: controller.signal
+    });
+    return response.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function loadData() {
+  if (isLoadingData) return;
+  isLoadingData = true;
+  resultsBar.textContent = 'Cargando...';
+
+  try {
+    const connected = await verifyConnection();
+    if (!connected) {
+      setOfflineState(true);
+      return;
+    }
+
+    const r = await fetch('medicamentos.json?v=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('Error al cargar medicamentos.json');
+    const data = await r.json();
+    allData = Array.isArray(data) ? data : [];
+    setOfflineState(false);
+    render();
+    if (typeof window.__loadNovedades === 'function') window.__loadNovedades();
+  } catch {
+    setOfflineState(true, 'No se pudieron obtener los datos en línea. Verifica tu conexión a internet y vuelve a intentarlo.');
+  } finally {
+    isLoadingData = false;
+  }
+}
+
+async function handleConnectionChange() {
+  const connected = await verifyConnection();
+  if (!connected) {
+    setOfflineState(true);
+    return;
+  }
+  if (!isOnline || !allData.length) {
+    await loadData();
+  }
+}
 
 input.addEventListener('input', () => {
+  if (!isOnline || navigator.onLine === false) {
+    setOfflineState(true);
+    return;
+  }
   currentQuery = input.value.trim();
   clearBtn.style.display = currentQuery ? 'block' : 'none';
   render();
 });
 
 function clearSearch() {
+  if (!isOnline || navigator.onLine === false) {
+    setOfflineState(true);
+    return;
+  }
   input.value = '';
   currentQuery = '';
   clearBtn.style.display = 'none';
@@ -505,7 +651,12 @@ function clearSearch() {
   render();
 }
 
-function setFilter(f, el) {
+async function setFilter(f, el) {
+  const connected = await verifyConnection();
+  if (!connected) {
+    setOfflineState(true);
+    return;
+  }
   currentFilter = f;
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
@@ -581,8 +732,14 @@ function render() {
   }).join('');
 }
 
-function openModal(idx) {
+async function openModal(idx) {
+  const connected = await verifyConnection();
+  if (!connected) {
+    setOfflineState(true);
+    return;
+  }
   const item = allData[idx];
+  if (!item) return;
   document.getElementById('mNombre').textContent = item.medicamento;
   document.getElementById('mCodigo').textContent = `Código: ${item.codigo}`;
 
@@ -654,6 +811,10 @@ function closeModal(e) {
     badge.classList.toggle('show', k > 0);
   }
   function abrir() {
+    if (!isOnline || navigator.onLine === false) {
+      setOfflineState(true);
+      return;
+    }
     var v = vistas(), html = '';
     TIPOS.forEach(function (t) {
       var items = lista.filter(function (n) { return n.tipo === t[0]; });
@@ -690,20 +851,61 @@ function closeModal(e) {
     openModal(idx);
   });
 
-  fetch('novedades.json')
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (d) {
-      if (!Array.isArray(d)) return;
-      lista = d.filter(valida).sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; });
-      btn.classList.add('show');
-      pintarBadge();
-    })
-    .catch(function () {});
+  function cargarNovedades() {
+    fetch('novedades.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        if (!Array.isArray(d) || !isOnline) return;
+        lista = d.filter(valida).sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; });
+        btn.classList.add('show');
+        pintarBadge();
+      })
+      .catch(function () {});
+  }
+
+  function limpiarNovedades() {
+    lista = [];
+    btn.classList.remove('show');
+    badge.classList.remove('show');
+    body.innerHTML = '';
+  }
+
+  window.__loadNovedades = cargarNovedades;
+  window.__clearNovedades = limpiarNovedades;
 })();
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+if (offlineRetry) {
+  offlineRetry.addEventListener('click', async () => {
+    offlineRetry.disabled = true;
+    await handleConnectionChange();
+    offlineRetry.disabled = false;
+  });
 }
+
+window.addEventListener('offline', () => {
+  setOfflineState(true);
+});
+
+window.addEventListener('online', () => {
+  handleConnectionChange();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    handleConnectionChange();
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+}
+
+loadData();
+setInterval(() => {
+  if (!document.hidden) {
+    handleConnectionChange();
+  }
+}, ONLINE_CHECK_INTERVAL_MS);
 </script>
 </body>
 </html>
